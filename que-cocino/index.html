@@ -4,6 +4,12 @@
 *{box-sizing:border-box}body{margin:0;background:#f8f5ef;color:#1c2939;font:1.05rem/1.55 system-ui,sans-serif}header{background:#18263a;color:#fff6e7;border-bottom:.4rem solid #81364d}header div,main{max-width:62rem;margin:auto}header div{padding:2.5rem 1.4rem 2rem}h1,h2,h3,p{margin:0}h1,h2,h3{font-family:Georgia,serif;font-weight:500;line-height:1.1}h1{font-size:clamp(3.3rem,9vw,6rem);letter-spacing:-.055em}header p{margin-top:.6rem;color:#f2dccc}main{padding:1.6rem 1.4rem}form,section{padding:clamp(1.1rem,3vw,1.8rem);border-radius:1rem;background:white;border:1px solid #dcd6cd}main>div{display:grid;grid-template-columns:1fr 1fr;gap:1rem;align-items:start}fieldset{border:0;padding:0;margin:0}legend,h2{font:500 1.7rem/1.2 Georgia,serif;margin-bottom:1rem}.opciones{display:grid;grid-template-columns:1fr 1fr;gap:.65rem}label{cursor:pointer;border:1px solid #c6bfb8;border-radius:.5rem;padding:.7rem .55rem;display:flex;align-items:center;gap:.4rem}label:has(:checked){border-color:#76334c;background:#f8eaf0;color:#68273e}input{width:1.1rem;height:1.1rem;accent-color:#76334c}button{border:0;border-radius:.5rem;background:#712e46;color:white;font:600 1rem system-ui;padding:.85rem 1rem;width:100%;margin-top:1rem;cursor:pointer}button:hover{background:#552335}:focus-visible{outline:3px solid #2474b4;outline-offset:3px}ul{padding:0;list-style:none;margin:0}li+li{border-top:1px solid #e3dcd4;margin-top:.8rem;padding-top:.8rem}li p{margin-top:.3rem}h3{font-size:1.35rem}aside{padding:1.2rem .2rem;color:#4b5661}aside strong{color:#263548}#fuente{display:block;margin-top:.5rem;font-size:.9rem}#estado{color:#495567}#estado.error{color:#852144}@media(max-width:660px){main>div{grid-template-columns:1fr}header div{padding-top:1.7rem}}
 
 [hidden]{display:none!important}.opciones{max-height:15rem;overflow:auto;scrollbar-gutter:stable;padding:.2rem}.opciones label{padding:.48rem .55rem;font-size:.94rem}.busqueda{display:block;border:0;padding:0;font-weight:650;margin-bottom:.3rem}input[type=search],select{width:100%;height:auto;border:1px solid #a9a5aa;border-radius:.45rem;font:inherit;color:inherit;padding:.58rem .75rem;margin:0 0 .8rem;background:white}#seleccion,#sin-ingredientes{font-size:.92rem;margin-top:.6rem}.coleccion{margin:0 0 2rem}.coleccion>summary{font:500 1.65rem Georgia,serif;padding:.8rem 0;cursor:pointer;color:#712e46}.coleccion select{max-width:22rem;display:block}.coleccion ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.7rem;margin-top:1rem}.coleccion li,.coleccion li+li{margin:0;padding:.8rem;background:white;border:1px solid #ded7ce;border-radius:.5rem}li summary{font:500 1.15rem/1.4 Georgia,serif;cursor:pointer}li p{font-size:.96rem}#lista:not(:empty){margin-top:.7rem}summary:focus-visible{outline-offset:1px}
+
+#seleccion{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}
+#seleccion button,.limpiar{width:auto;margin:0;border-radius:1.1rem;background:#f5e7ec;color:#62283d;padding:.3rem .72rem;font-size:.9rem}
+.limpiar{background:transparent;text-decoration:underline}.limpiar:disabled{display:none}
+.resultado-razon{font-size:.91rem;color:#455463;margin:.35rem 0 0 .9rem}
+#titulo{margin-bottom:.5rem}#lista li{padding:.65rem 0}
 </style></head><body><header><div><h1>¿Qué cocino?</h1><p>Elige lo que tienes en casa y encuentra tu plato entre 96 recetas.</p></div></header>
 <main><div><form id="despensa"><fieldset><legend>Mis ingredientes</legend>
 <label class="busqueda" for="buscar">Buscar ingrediente</label><input id="buscar" type="search" placeholder="Ej. arroz, tomate, choclo" autocomplete="off">
@@ -110,7 +116,7 @@
 <label><input type="checkbox" name="ingrediente" value="yuca">Yuca</label>
 <label><input type="checkbox" name="ingrediente" value="zanahoria">Zanahoria</label>
 <label><input type="checkbox" name="ingrediente" value="zapallo">Zapallo</label></div>
-<p id="sin-ingredientes" hidden>Ningún ingrediente coincide con tu búsqueda.</p><p id="seleccion">Todavía no has marcado ingredientes.</p></fieldset><button>Ver qué puedo cocinar</button></form>
+<p id="sin-ingredientes" hidden>Ningún ingrediente coincide con tu búsqueda.</p><div id="seleccion" aria-label="Ingredientes elegidos">Todavía no has marcado ingredientes.</div><button class="limpiar" id="vaciar" type="button" disabled>Vaciar despensa</button></fieldset><button>Ver qué puedo cocinar</button></form>
 <section aria-labelledby="titulo"><h2 id="titulo">Recetas sugeridas</h2><p id="estado" role="status">Marca tus ingredientes y pulsa el botón para buscar recetas.</p><ul id="lista"></ul></section></div>
 <aside><strong>Tú eliges qué cocinar.</strong> La app comprueba los ingredientes principales y supone que tienes agua, sal y aceite. Desconoce las cantidades disponibles.</aside>
 <details class="coleccion"><summary>Explorar las 96 recetas</summary><label class="busqueda" for="categoria">Categoría</label>
@@ -123,7 +129,7 @@ const opciones = Array.from(formulario.querySelectorAll('input[type=checkbox]'))
 const normalizar = valor => valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
 const recomendar = (catalogo, disponibles) => catalogo.filter(receta => receta.ingredientes.every(i => disponibles.has(i)));
 
-function mostrarPlatos(destino, platos) {
+function mostrarPlatos(destino, platos, explicar = false) {
   destino.replaceChildren();
   for (const plato of platos) {
     const item = document.createElement('li');
@@ -136,6 +142,12 @@ function mostrarPlatos(destino, platos) {
     preparacion.textContent = plato.preparacion;
     detalle.append(nombre, ingredientes, preparacion);
     item.append(detalle);
+    if (explicar) {
+      const razon = document.createElement('p');
+      razon.className = 'resultado-razon';
+      razon.textContent = 'Coincide con tu despensa: ' + plato.ingredientes.join(', ') + '.';
+      item.append(razon);
+    }
     destino.append(item);
   }
 }
@@ -152,10 +164,32 @@ function filtrarIngredientes() {
 
 function mostrarSeleccion() {
   const seleccionados = opciones.filter(campo => campo.checked);
-  porId('seleccion').textContent = seleccionados.length ? 'En tu despensa: ' + seleccionados.map(campo => campo.value).join(', ') + '.' : 'Todavía no has marcado ingredientes.';
+  const resumen = porId('seleccion');
+  resumen.replaceChildren();
+  resumen.textContent = seleccionados.length ? 'Elegidos: ' : 'Todavía no has marcado ingredientes.';
+  porId('vaciar').disabled = seleccionados.length === 0;
+  for (const campo of seleccionados) {
+    const quitar = document.createElement('button');
+    quitar.type = 'button';
+    quitar.textContent = campo.value + ' ×';
+    quitar.setAttribute('aria-label', 'Quitar ' + campo.value);
+    quitar.addEventListener('click', () => {
+      campo.checked = false;
+      mostrarSeleccion();
+      porId('buscar').focus();
+    });
+    resumen.append(quitar);
+  }
   porId('lista').replaceChildren();
   porId('estado').textContent = 'Marca tus ingredientes y pulsa el botón para buscar recetas.';
 }
+
+porId('vaciar').addEventListener('click', () => {
+  formulario.reset();
+  filtrarIngredientes();
+  mostrarSeleccion();
+  porId('buscar').focus();
+});
 
 porId('buscar').addEventListener('input', filtrarIngredientes);
 formulario.addEventListener('change', e => {
@@ -170,7 +204,7 @@ formulario.addEventListener('submit', e => {
     mensaje = platos.length ? (platos.length === 1 ? 'Una receta coincide. ' : platos.length + ' recetas coinciden. ') + 'Tienes todos sus ingredientes.' : 'Ninguna receta del catálogo se completa con esta selección.';
   }
   porId('estado').textContent = mensaje;
-  mostrarPlatos(porId('lista'), platos);
+  mostrarPlatos(porId('lista'), platos, true);
 });
 
 function mostrarCatalogo() {
