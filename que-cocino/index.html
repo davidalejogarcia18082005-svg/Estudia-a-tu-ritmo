@@ -10,6 +10,22 @@
 .limpiar{background:transparent;text-decoration:underline}.limpiar:disabled{display:none}
 .resultado-razon{font-size:.91rem;color:#455463;margin:.35rem 0 0 .9rem}
 #titulo{margin-bottom:.5rem}#lista li{padding:.65rem 0}
+section aside {background:#eef3f8;padding:.75rem .9rem;border-radius:.55rem;font-size:.96rem;margin:.7rem 0}
+#estado {font-size:.96rem;margin:.65rem 0}
+#estado.error {color:#94223a;font-weight:600}
+#alternativas {border-top:1px solid #d5d2cb;padding-top:.9rem;margin-top:.85rem}
+#alternativas h3,.falta {color:#842844}
+#resultados h3 {font:650 1rem/1.35 system-ui,sans-serif}
+#lista:not(:empty) {margin-top:0}
+#resultados li {padding:.6rem 0;margin:0}
+#resultados summary {font-size:1.2rem}
+.resultado-razon,.falta {font-size:.97rem;margin:.2rem 0 0 1rem}
+.falta {font-weight:650}
+#ninguna {margin:.35rem 0;font-size:.95rem}
+#lista .resultado-razon {color:#225744}
+#resultados li:last-child {padding-bottom:0}
+#resultados details[open] {margin-bottom:.55rem}
+@media(max-width:660px){.opciones{max-height:12rem}#titulo{font-size:1.5rem}main>div{grid-template-columns:minmax(0,1fr)}.opciones{grid-template-columns:repeat(2,minmax(0,1fr))}label{overflow-wrap:anywhere}input[type=checkbox]{flex-shrink:0}}
 </style></head><body><header><div><h1>¿Qué cocino?</h1><p>Elige lo que tienes en casa y encuentra tu plato entre 96 recetas.</p></div></header>
 <main><div><form id="despensa"><fieldset><legend>Mis ingredientes</legend>
 <label class="busqueda" for="buscar">Buscar ingrediente</label><input id="buscar" type="search" placeholder="Ej. arroz, tomate, choclo" autocomplete="off">
@@ -117,8 +133,20 @@
 <label><input type="checkbox" name="ingrediente" value="zanahoria">Zanahoria</label>
 <label><input type="checkbox" name="ingrediente" value="zapallo">Zapallo</label></div>
 <p id="sin-ingredientes" hidden>Ningún ingrediente coincide con tu búsqueda.</p><div id="seleccion" aria-label="Ingredientes elegidos">Todavía no has marcado ingredientes.</div><button class="limpiar" id="vaciar" type="button" disabled>Vaciar despensa</button></fieldset><button>Ver qué puedo cocinar</button></form>
-<section aria-labelledby="titulo"><h2 id="titulo">Recetas sugeridas</h2><p id="estado" role="status">Marca tus ingredientes y pulsa el botón para buscar recetas.</p><ul id="lista"></ul></section></div>
-<aside><strong>Tú eliges qué cocinar.</strong> La app comprueba los ingredientes principales y supone que tienes agua, sal y aceite. Desconoce las cantidades disponibles.</aside>
+<section aria-labelledby="titulo">
+  <h2 id="titulo">¿Qué puedes preparar?</h2>
+  <aside><strong>Tú decides qué cocinar.</strong> Suponemos que tienes agua, sal y aceite. Desconocemos las cantidades. Revisa las porciones y ajusta tu selección si hace falta.</aside>
+  <p id="estado" role="status">Marca tus ingredientes y pulsa el botón para buscar recetas.</p>
+  <div id="resultados" hidden>
+    <h3>Con lo que tienes</h3>
+    <ul id="lista"></ul>
+    <p id="ninguna" hidden>Faltan ingredientes para completar una receta.</p>
+    <div id="alternativas" hidden>
+      <h3>Te falta un ingrediente</h3>
+      <ul id="casi"></ul>
+    </div>
+  </div>
+</section></div>
 <details class="coleccion"><summary>Explorar las 96 recetas</summary><label class="busqueda" for="categoria">Categoría</label>
 <select id="categoria"><option value="">Todas las categorías</option><option>Sabores de Ecuador</option><option>Arroces y granos</option><option>Pastas y sopas</option><option>Ensaladas</option><option>Desayunos y meriendas</option><option>Panes y tortillas</option><option>Platos de sartén y horno</option><option>Dulces y frutas</option></select>
 <p id="cuenta" role="status"></p><ul id="catalogo"></ul></details></main><script id="datos" type="application/json">[{"nombre":"Bolón de verde con queso","ingredientes":["plátano verde","queso fresco"],"categoria":"Sabores de Ecuador","preparacion":"Cocina el verde, májalo caliente y forma bolas con cubitos de queso."},{"nombre":"Tigrillo casero","ingredientes":["plátano verde","huevo","queso fresco","cebolla"],"categoria":"Sabores de Ecuador","preparacion":"Maja el verde cocido y saltéalo con cebolla, huevo y queso desmenuzado."},{"nombre":"Llapingachos","ingredientes":["papa","queso fresco","achiote"],"categoria":"Sabores de Ecuador","preparacion":"Forma tortillas con puré de papa y achiote, rellénalas de queso y dóralas."},{"nombre":"Locro de papa","ingredientes":["papa","leche","queso fresco","cebolla","achiote"],"categoria":"Sabores de Ecuador","preparacion":"Haz un refrito, cuece las papas en agua y aplasta algunas para espesar. Termina con leche y queso."},{"nombre":"Mote pillo","ingredientes":["mote","huevo","cebolla","leche"],"categoria":"Sabores de Ecuador","preparacion":"Saltea la cebolla con mote cocido. Incorpora leche y huevo y remueve hasta que cuaje."},{"nombre":"Patacones con encurtido","ingredientes":["plátano verde","cebolla","tomate","limón"],"categoria":"Sabores de Ecuador","preparacion":"Dora y aplasta rodajas de verde. Vuelve a dorarlas y sirve con cebolla y tomate al limón."},{"nombre":"Maduro asado con queso","ingredientes":["plátano maduro","queso fresco"],"categoria":"Sabores de Ecuador","preparacion":"Asa el maduro, ábrelo a lo largo y rellénalo con queso."},{"nombre":"Chochos con tostado","ingredientes":["chochos","maíz tostado","tomate","cebolla","limón"],"categoria":"Sabores de Ecuador","preparacion":"Mezcla chochos listos para comer con tomate, cebolla y limón. Añade el tostado al servir."},{"nombre":"Sopa de quinua y zapallo","ingredientes":["quinua","zapallo","papa","cebolla"],"categoria":"Sabores de Ecuador","preparacion":"Hierve quinua lavada con dados de papa, zapallo y cebolla hasta que estén tiernos."},{"nombre":"Humitas sencillas","ingredientes":["choclo","queso fresco","huevo","mantequilla","hojas de choclo"],"categoria":"Sabores de Ecuador","preparacion":"Tritura el choclo y mezcla con huevo, mantequilla y queso. Envuelve en las hojas y cuece al vapor."},{"nombre":"Muchines de yuca","ingredientes":["yuca","queso fresco","huevo"],"categoria":"Sabores de Ecuador","preparacion":"Ralla la yuca pelada, mezcla con huevo y rellena porciones con queso. Cocina hasta que la yuca esté bien hecha y el exterior dorado."},{"nombre":"Menestra de lentejas","ingredientes":["lentejas","cebolla","tomate","comino"],"categoria":"Sabores de Ecuador","preparacion":"Cuece las lentejas e incorpora un refrito de tomate, cebolla y comino."},{"nombre":"Arroz con huevo","ingredientes":["arroz","huevo"],"categoria":"Arroces y granos","preparacion":"Sirve el arroz cocido con un huevo a la plancha."},{"nombre":"Arroz con pollo y arvejas","ingredientes":["arroz","pollo","arvejas","zanahoria","cebolla"],"categoria":"Arroces y granos","preparacion":"Dora el pollo con cebolla e incorpora arroz, verduras y agua. Cocina hasta que todo esté hecho."},{"nombre":"Arroz al coco","ingredientes":["arroz","leche de coco"],"categoria":"Arroces y granos","preparacion":"Cuece el arroz en una mezcla de leche de coco y agua hasta que absorba el líquido."},{"nombre":"Arroz salteado al jengibre","ingredientes":["arroz","huevo","zanahoria","jengibre","salsa de soya"],"categoria":"Arroces y granos","preparacion":"Saltea zanahoria y jengibre, añade el huevo y termina con arroz cocido y soya."},{"nombre":"Arroz al horno con champiñones","ingredientes":["arroz","champiñón","ajo","queso mozzarella"],"categoria":"Arroces y granos","preparacion":"Mezcla arroz cocido con los champiñones salteados al ajo y gratina con mozzarella."},{"nombre":"Quinua con choclo y pimiento","ingredientes":["quinua","choclo","pimiento","limón"],"categoria":"Arroces y granos","preparacion":"Cuece la quinua y mezcla con choclo cocido, pimiento asado y limón."},{"nombre":"Bulgur con hierbas","ingredientes":["bulgur","perejil","tomate","limón"],"categoria":"Arroces y granos","preparacion":"Hidrata el bulgur y mézclalo con perejil picado, tomate y limón."},{"nombre":"Cuscús con pasas","ingredientes":["cuscús","pasas","almendras","zanahoria"],"categoria":"Arroces y granos","preparacion":"Hidrata el cuscús, suelta los granos y añade zanahoria rallada, pasas y almendras."},{"nombre":"Risotto de zapallo","ingredientes":["arroz","zapallo","cebolla","mantequilla","queso parmesano"],"categoria":"Arroces y granos","preparacion":"Rehoga la cebolla y el arroz. Añade zapallo cocido y agua caliente poco a poco; termina con parmesano."},{"nombre":"Fréjol con choclo salteado","ingredientes":["fréjol","choclo","pimiento","comino"],"categoria":"Arroces y granos","preparacion":"Saltea fréjol y choclo cocidos con pimiento y una pizca de comino."},{"nombre":"Garbanzos al curry","ingredientes":["garbanzos","leche de coco","curry","cebolla"],"categoria":"Arroces y granos","preparacion":"Rehoga la cebolla con curry, añade los garbanzos cocidos y reduce con leche de coco."},{"nombre":"Hamburguesas de lenteja","ingredientes":["lentejas","avena","cebolla","zanahoria"],"categoria":"Arroces y granos","preparacion":"Aplasta las lentejas cocidas y mezcla con las verduras ralladas y avena. Forma discos y dóralos."},{"nombre":"Espaguetis al ajo","ingredientes":["espagueti","ajo","perejil"],"categoria":"Pastas y sopas","preparacion":"Dora suavemente el ajo y mezcla con la pasta cocida, perejil y un poco del agua de cocción."},{"nombre":"Pasta con pesto","ingredientes":["espagueti","albahaca","nueces","queso parmesano","ajo"],"categoria":"Pastas y sopas","preparacion":"Tritura albahaca, nueces, ajo y parmesano con un poco de aceite y mezcla con la pasta."},{"nombre":"Macarrones con queso","ingredientes":["macarrones","leche","queso cheddar","mantequilla"],"categoria":"Pastas y sopas","preparacion":"Funde el queso con leche y mantequilla e incorpora los macarrones cocidos."},{"nombre":"Pasta roja con atún","ingredientes":["macarrones","tomate","atún","ajo"],"categoria":"Pastas y sopas","preparacion":"Cocina tomate y ajo hasta formar una salsa. Añade atún y pasta cocida."},{"nombre":"Fideos con maní","ingredientes":["espagueti","mantequilla de maní","salsa de soya","limón"],"categoria":"Pastas y sopas","preparacion":"Mezcla maní, soya, limón y agua tibia para formar una salsa y cubre los fideos cocidos."},{"nombre":"Lasaña de espinaca","ingredientes":["láminas de lasaña","espinaca","ricota","tomate","queso mozzarella"],"categoria":"Pastas y sopas","preparacion":"Alterna láminas con espinaca y ricota, cubre con salsa de tomate y mozzarella y hornea."},{"nombre":"Sopa de fideos y huevo","ingredientes":["espagueti","huevo","cebolla","cilantro"],"categoria":"Pastas y sopas","preparacion":"Hierve los fideos partidos con cebolla y añade huevo batido en hilo. Termina la cocción con cilantro."},{"nombre":"Crema de brócoli","ingredientes":["brócoli","papa","leche","cebolla"],"categoria":"Pastas y sopas","preparacion":"Cuece el brócoli con papa y cebolla, licúa e incorpora leche hasta lograr la textura deseada."},{"nombre":"Sopa de tomate asado","ingredientes":["tomate","ajo","albahaca"],"categoria":"Pastas y sopas","preparacion":"Asa los tomates y el ajo. Licúa con agua caliente y termina con albahaca."},{"nombre":"Crema de zanahoria y jengibre","ingredientes":["zanahoria","jengibre","papa","cebolla"],"categoria":"Pastas y sopas","preparacion":"Cuece las verduras con un trocito de jengibre y licúa con su propia agua."},{"nombre":"Sopa de cebada","ingredientes":["cebada","zanahoria","apio","cebolla"],"categoria":"Pastas y sopas","preparacion":"Cuece la cebada y añade las verduras picadas hasta que estén tiernas."},{"nombre":"Sopa de choclo con pollo","ingredientes":["choclo","pollo","papa","leche"],"categoria":"Pastas y sopas","preparacion":"Cuece pollo, choclo y papa en agua. Desmecha el pollo y añade leche al final."},{"nombre":"Ensalada de arroz con atún","ingredientes":["arroz","atún","tomate"],"categoria":"Ensaladas","preparacion":"Enfría el arroz cocido y mézclalo con atún desmenuzado y tomate picado."},{"nombre":"Ensalada de pepino al yogur","ingredientes":["pepino","yogur","limón","menta"],"categoria":"Ensaladas","preparacion":"Rebana el pepino y cúbrelo con yogur, limón y menta picada."},{"nombre":"Ensalada caprese","ingredientes":["tomate","queso mozzarella","albahaca"],"categoria":"Ensaladas","preparacion":"Alterna rodajas de tomate y mozzarella y reparte hojas de albahaca."},{"nombre":"Ensalada de garbanzos y aguacate","ingredientes":["garbanzos","aguacate","pepino","limón"],"categoria":"Ensaladas","preparacion":"Mezcla garbanzos cocidos con el pepino y el aguacate en cubos y aliña con limón."},{"nombre":"Ensalada de papa y mostaza","ingredientes":["papa","huevo","mostaza","yogur"],"categoria":"Ensaladas","preparacion":"Cuece la papa y el huevo, corta en cubos y adereza con yogur y mostaza."},{"nombre":"Ensalada de remolacha y naranja","ingredientes":["remolacha","naranja","nueces"],"categoria":"Ensaladas","preparacion":"Combina remolacha cocida en rodajas y gajos de naranja. Añade nueces picadas."},{"nombre":"Ensalada de col y manzana","ingredientes":["col","manzana","zanahoria","yogur"],"categoria":"Ensaladas","preparacion":"Corta la col y la manzana en tiras, ralla la zanahoria y mezcla con yogur."},{"nombre":"Ensalada de pepino y sandía","ingredientes":["pepino","sandía","limón","menta"],"categoria":"Ensaladas","preparacion":"Combina cubos de sandía y pepino con menta y limón."},{"nombre":"Ensalada tibia de lentejas","ingredientes":["lentejas","espinaca","zanahoria","vinagre"],"categoria":"Ensaladas","preparacion":"Mezcla lentejas cocidas aún tibias con espinaca, zanahoria rallada y vinagre."},{"nombre":"Ensalada de choclo y queso","ingredientes":["choclo","queso fresco","aguacate","cilantro"],"categoria":"Ensaladas","preparacion":"Combina choclo cocido, queso en cubos y aguacate. Termina con cilantro."},{"nombre":"Ensalada de pasta fría","ingredientes":["macarrones","arvejas","atún","mayonesa"],"categoria":"Ensaladas","preparacion":"Enfría los macarrones y las arvejas cocidas y mezcla con atún y mayonesa."},{"nombre":"Ensalada de palmito","ingredientes":["palmito","lechuga","tomate","limón"],"categoria":"Ensaladas","preparacion":"Corta los palmitos en ruedas y sírvelos sobre lechuga y tomate con limón."},{"nombre":"Tortilla de tomate","ingredientes":["huevo","tomate"],"categoria":"Desayunos y meriendas","preparacion":"Saltea el tomate picado, añade el huevo batido y cocina hasta que cuaje."},{"nombre":"Avena con manzana y canela","ingredientes":["avena","manzana","leche","canela"],"categoria":"Desayunos y meriendas","preparacion":"Cuece la avena en leche con manzana en cubos y canela."},{"nombre":"Pancakes de banano","ingredientes":["banano","avena","huevo"],"categoria":"Desayunos y meriendas","preparacion":"Tritura los tres ingredientes y cocina porciones pequeñas por ambos lados."},{"nombre":"Tostada francesa","ingredientes":["pan","huevo","leche","canela"],"categoria":"Desayunos y meriendas","preparacion":"Pasa el pan por huevo batido con leche y canela y dóralo por ambos lados."},{"nombre":"Yogur con granola y frutilla","ingredientes":["yogur","granola","frutilla"],"categoria":"Desayunos y meriendas","preparacion":"Intercala yogur, frutillas y granola en un vaso."},{"nombre":"Tostadas con aguacate","ingredientes":["pan","aguacate","limón"],"categoria":"Desayunos y meriendas","preparacion":"Tuesta el pan, aplasta el aguacate con limón y repártelo por encima."},{"nombre":"Huevos con espinaca y queso","ingredientes":["huevo","espinaca","queso fresco"],"categoria":"Desayunos y meriendas","preparacion":"Saltea la espinaca, incorpora huevo batido y añade queso cuando empiece a cuajar."},{"nombre":"Arepas de choclo","ingredientes":["choclo","harina de maíz","queso fresco"],"categoria":"Desayunos y meriendas","preparacion":"Tritura el choclo y mezcla con harina de maíz y queso. Forma discos y cocina a la plancha."},{"nombre":"Pudín de chía y mango","ingredientes":["chía","leche","mango"],"categoria":"Desayunos y meriendas","preparacion":"Deja que la chía espese en leche refrigerada y cubre con mango picado."},{"nombre":"Batido de mora","ingredientes":["mora","banano","leche"],"categoria":"Desayunos y meriendas","preparacion":"Licúa la mora y el banano con leche y sirve frío."},{"nombre":"Tortitas de yuca y cebollín","ingredientes":["yuca","cebollín","huevo"],"categoria":"Desayunos y meriendas","preparacion":"Maja la yuca cocida, mezcla con huevo y cebollín y dora pequeñas porciones."},{"nombre":"Avena horneada con cacao","ingredientes":["avena","cacao","banano","leche"],"categoria":"Desayunos y meriendas","preparacion":"Mezcla avena con banano majado, cacao y leche y hornea hasta que cuaje."},{"nombre":"Sándwich de pollo y aguacate","ingredientes":["pan","pollo","aguacate","lechuga"],"categoria":"Panes y tortillas","preparacion":"Rellena el pan con pollo cocido desmechado, aguacate y lechuga."},{"nombre":"Quesadilla de champiñones","ingredientes":["tortilla de trigo","champiñón","queso mozzarella"],"categoria":"Panes y tortillas","preparacion":"Saltea los champiñones, dobla la tortilla sobre ellos y el queso y dora de ambos lados."},{"nombre":"Wrap de atún y pepino","ingredientes":["tortilla de trigo","atún","pepino","yogur"],"categoria":"Panes y tortillas","preparacion":"Mezcla atún, pepino y yogur y enrolla el relleno en la tortilla."},{"nombre":"Tacos de fréjol","ingredientes":["tortilla de maíz","fréjol","cebolla","cilantro"],"categoria":"Panes y tortillas","preparacion":"Rellena las tortillas calientes con fréjol cocido, cebolla picada y cilantro."},{"nombre":"Bruschetta de tomate","ingredientes":["pan","tomate","ajo","albahaca"],"categoria":"Panes y tortillas","preparacion":"Frota las tostadas con ajo y cubre con tomate picado y albahaca."},{"nombre":"Pan pita con hummus","ingredientes":["pan pita","garbanzos","tahini","limón"],"categoria":"Panes y tortillas","preparacion":"Tritura los garbanzos cocidos con tahini y limón y unta el pan pita."},{"nombre":"Sándwich caliente de queso","ingredientes":["pan","queso cheddar","mantequilla"],"categoria":"Panes y tortillas","preparacion":"Rellena el pan con queso, unta mantequilla por fuera y dora a la plancha."},{"nombre":"Tostada de ricota y miel","ingredientes":["pan","ricota","miel","nueces"],"categoria":"Panes y tortillas","preparacion":"Unta ricota sobre pan tostado y termina con miel y nueces."},{"nombre":"Burrito de arroz y pollo","ingredientes":["tortilla de trigo","arroz","pollo","fréjol"],"categoria":"Panes y tortillas","preparacion":"Envuelve arroz, pollo y fréjol ya cocidos en la tortilla y calienta a la plancha."},{"nombre":"Pizza rápida de pita","ingredientes":["pan pita","tomate","queso mozzarella","orégano"],"categoria":"Panes y tortillas","preparacion":"Cubre el pan con tomate triturado, mozzarella y orégano. Hornea hasta fundir el queso."},{"nombre":"Tacos de pescado","ingredientes":["tortilla de maíz","pescado","col","limón"],"categoria":"Panes y tortillas","preparacion":"Cocina el pescado en tiras y sírvelo en tortillas con col fina y limón."},{"nombre":"Sándwich de huevo y berro","ingredientes":["pan","huevo","berro","mayonesa"],"categoria":"Panes y tortillas","preparacion":"Mezcla huevo duro picado con mayonesa y arma el sándwich con berro."},{"nombre":"Papas rellenas de atún","ingredientes":["papa","atún","yogur","cebollín"],"categoria":"Platos de sartén y horno","preparacion":"Asa las papas, abre y rellena con atún, yogur y cebollín."},{"nombre":"Berenjena gratinada","ingredientes":["berenjena","tomate","queso mozzarella","orégano"],"categoria":"Platos de sartén y horno","preparacion":"Asa las rodajas de berenjena y gratínalas cubiertas con tomate, mozzarella y orégano."},{"nombre":"Pollo al limón y romero","ingredientes":["pollo","limón","romero","ajo"],"categoria":"Platos de sartén y horno","preparacion":"Aliña el pollo con limón, ajo y romero y hornéalo hasta que esté bien cocido."},{"nombre":"Pimiento relleno de quinua","ingredientes":["pimiento","quinua","fréjol","queso fresco"],"categoria":"Platos de sartén y horno","preparacion":"Rellena los pimientos con quinua y fréjol cocidos. Hornea y termina con queso."},{"nombre":"Coliflor al curry","ingredientes":["coliflor","curry","yogur"],"categoria":"Platos de sartén y horno","preparacion":"Cubre la coliflor con yogur y curry y hornea hasta que esté tierna y dorada."},{"nombre":"Champiñones rellenos","ingredientes":["champiñón","ricota","perejil","ajo"],"categoria":"Platos de sartén y horno","preparacion":"Retira los tallos, pícalos con ajo y perejil, mezcla con ricota y hornea los sombreros rellenos."},{"nombre":"Salteado de tofu y brócoli","ingredientes":["tofu","brócoli","salsa de soya","jengibre"],"categoria":"Platos de sartén y horno","preparacion":"Dora el tofu en cubos y saltea con brócoli, jengibre y soya."},{"nombre":"Pescado en papillote","ingredientes":["pescado","zanahoria","limón","cebolla"],"categoria":"Platos de sartén y horno","preparacion":"Envuelve el pescado con verduras finas y limón en papel de horno y hornea hasta que esté cocido."},{"nombre":"Pastel de papa y carne","ingredientes":["papa","carne molida","cebolla","leche"],"categoria":"Platos de sartén y horno","preparacion":"Cocina la carne con cebolla, cúbrela con puré de papa y leche y gratina."},{"nombre":"Croquetas de zanahoria","ingredientes":["zanahoria","pan rallado","huevo","queso parmesano"],"categoria":"Platos de sartén y horno","preparacion":"Mezcla zanahoria cocida y majada con huevo, pan rallado y parmesano. Forma croquetas y hornéalas."},{"nombre":"Calabacín a la plancha con limón","ingredientes":["calabacín","limón","ajo"],"categoria":"Platos de sartén y horno","preparacion":"Dora el calabacín en láminas y aliña con ajo y limón."},{"nombre":"Yuca al mojo","ingredientes":["yuca","ajo","limón","cilantro"],"categoria":"Platos de sartén y horno","preparacion":"Cuece la yuca pelada hasta que esté tierna y sirve con ajo dorado, limón y cilantro."},{"nombre":"Arroz con leche","ingredientes":["arroz","leche","canela","azúcar"],"categoria":"Dulces y frutas","preparacion":"Cuece el arroz con agua y termina su cocción en leche con canela y azúcar."},{"nombre":"Manzana asada con avena","ingredientes":["manzana","avena","miel","canela"],"categoria":"Dulces y frutas","preparacion":"Rellena las manzanas con avena, miel y canela y hornea hasta que estén tiernas."},{"nombre":"Helado rápido de banano","ingredientes":["banano","cacao"],"categoria":"Dulces y frutas","preparacion":"Congela el banano en trozos y tritura con cacao hasta obtener una crema."},{"nombre":"Compota de pera","ingredientes":["pera","canela","limón"],"categoria":"Dulces y frutas","preparacion":"Cuece la pera en dados con agua, canela y limón y aplasta ligeramente."},{"nombre":"Paletas de mango y yogur","ingredientes":["mango","yogur","limón"],"categoria":"Dulces y frutas","preparacion":"Licúa el mango con yogur y limón y congela en moldes."},{"nombre":"Trufas de avena y maní","ingredientes":["avena","mantequilla de maní","cacao","miel"],"categoria":"Dulces y frutas","preparacion":"Mezcla los ingredientes, forma bolitas y refrigera."},{"nombre":"Cocadas al horno","ingredientes":["coco rallado","huevo","azúcar"],"categoria":"Dulces y frutas","preparacion":"Mezcla el coco con huevo y azúcar, forma montoncitos y hornea hasta dorarlos."},{"nombre":"Crumble de durazno","ingredientes":["durazno","avena","mantequilla","azúcar"],"categoria":"Dulces y frutas","preparacion":"Cubre el durazno en trozos con migas de avena, mantequilla y azúcar y hornea."},{"nombre":"Vasitos de maracuyá","ingredientes":["maracuyá","yogur","galletas","miel"],"categoria":"Dulces y frutas","preparacion":"Endulza la pulpa con miel y alterna en vasos con yogur y galleta triturada."},{"nombre":"Piña a la plancha","ingredientes":["piña","canela","miel"],"categoria":"Dulces y frutas","preparacion":"Dora rodajas de piña en la plancha y termina con canela y miel."},{"nombre":"Frutillas con crema de ricota","ingredientes":["frutilla","ricota","miel"],"categoria":"Dulces y frutas","preparacion":"Bate ricota y miel hasta que estén cremosas y sirve con frutillas."},{"nombre":"Galletas de almendra","ingredientes":["almendras","huevo","azúcar"],"categoria":"Dulces y frutas","preparacion":"Muele las almendras, mezcla con huevo y azúcar y hornea porciones pequeñas."}]</script><script>
@@ -127,29 +155,60 @@ const porId = id => document.getElementById(id);
 const formulario = porId('despensa');
 const opciones = Array.from(formulario.querySelectorAll('input[type=checkbox]'));
 const normalizar = valor => valor.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
-const recomendar = (catalogo, disponibles) => catalogo.filter(receta => receta.ingredientes.every(i => disponibles.has(i)));
+function clasificarRecetas(disponibles) {
+  const completas = [];
+  const parciales = [];
+  for (const receta of recetas) {
+    const faltan = receta.ingredientes.filter(i => !disponibles.has(i));
+    if (faltan.length === 0) {
+      completas.push(receta);
+    } else if (faltan.length === 1) {
+      parciales.push(receta);
+    }
+  }
+  return {completas, parciales};
+}
 
-function mostrarPlatos(destino, platos, explicar = false) {
+function mostrarPlatos(destino, platos, disponibles) {
   destino.replaceChildren();
   for (const plato of platos) {
     const item = document.createElement('li');
     const detalle = document.createElement('details');
     const nombre = document.createElement('summary');
     nombre.textContent = plato.nombre;
-    const ingredientes = document.createElement('p');
-    ingredientes.textContent = 'Ingredientes: ' + plato.ingredientes.join(', ') + '.';
     const preparacion = document.createElement('p');
     preparacion.textContent = plato.preparacion;
-    detalle.append(nombre, ingredientes, preparacion);
+    detalle.append(nombre);
+    if (!disponibles) {
+      const ingredientes = document.createElement('p');
+      ingredientes.textContent = 'Ingredientes: ' + plato.ingredientes.join(', ') + '.';
+      detalle.append(ingredientes);
+    }
+    detalle.append(preparacion);
     item.append(detalle);
-    if (explicar) {
+    if (disponibles) {
+      const coinciden = plato.ingredientes.filter(i => disponibles.has(i));
+      const falta = plato.ingredientes.find(i => !disponibles.has(i));
       const razon = document.createElement('p');
       razon.className = 'resultado-razon';
-      razon.textContent = 'Coincide con tu despensa: ' + plato.ingredientes.join(', ') + '.';
+      razon.textContent = 'Tienes ' + coinciden.join(', ') + '.';
       item.append(razon);
+      if (falta) {
+        const aviso = document.createElement('p');
+        aviso.className = 'falta';
+        aviso.textContent = 'Falta ' + falta + '.';
+        item.append(aviso);
+      }
     }
     destino.append(item);
   }
+}
+
+function limpiarResultados() {
+  porId('resultados').hidden = true;
+  porId('lista').replaceChildren();
+  porId('casi').replaceChildren();
+  porId('estado').classList.remove('error');
 }
 
 function filtrarIngredientes() {
@@ -180,7 +239,7 @@ function mostrarSeleccion() {
     });
     resumen.append(quitar);
   }
-  porId('lista').replaceChildren();
+  limpiarResultados();
   porId('estado').textContent = 'Marca tus ingredientes y pulsa el botón para buscar recetas.';
 }
 
@@ -198,13 +257,20 @@ formulario.addEventListener('change', e => {
 formulario.addEventListener('submit', e => {
   e.preventDefault();
   const disponibles = new Set(opciones.filter(campo => campo.checked).map(campo => campo.value));
-  const platos = recomendar(recetas, disponibles);
-  let mensaje = 'Marca al menos un ingrediente para buscar una receta.';
-  if (disponibles.size) {
-    mensaje = platos.length ? (platos.length === 1 ? 'Una receta coincide. ' : platos.length + ' recetas coinciden. ') + 'Tienes todos sus ingredientes.' : 'Ninguna receta del catálogo se completa con esta selección.';
+  limpiarResultados();
+  const estado = porId('estado');
+  if (!disponibles.size) {
+    estado.classList.add('error');
+    estado.textContent = 'Marca al menos un ingrediente para buscar una receta.';
+    return;
   }
-  porId('estado').textContent = mensaje;
-  mostrarPlatos(porId('lista'), platos, true);
+  const {completas, parciales} = clasificarRecetas(disponibles);
+  estado.textContent = 'Recetas completas: ' + completas.length + ' · A un ingrediente: ' + parciales.length;
+  porId('ninguna').hidden = completas.length > 0;
+  porId('alternativas').hidden = parciales.length === 0;
+  mostrarPlatos(porId('lista'), completas, disponibles);
+  mostrarPlatos(porId('casi'), parciales, disponibles);
+  porId('resultados').hidden = false;
 });
 
 function mostrarCatalogo() {
