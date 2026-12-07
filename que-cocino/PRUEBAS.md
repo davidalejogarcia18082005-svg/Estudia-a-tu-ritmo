@@ -60,3 +60,25 @@ Las alternativas coincidieron en los diez casos. Los resultados se limitan a est
 | Filtrar las favoritas por Ensaladas | La receta queda fuera de la categoría. Al volver a todas las categorías se puede retirar de favoritas. |
 
 La sugerencia de compra cuenta cuántos platos adicionales completa cada ingrediente. Los platos con productos excluidos se omiten antes de contar. La regla considera el número de recetas, sin comparar precios ni cantidades. La persona decide qué conseguir.
+
+## Comparación antes de cambiar la despensa
+
+Con arroz y tomate, abrí «Comparar ingredientes». Probé las opciones sin marcar productos nuevos y anoté los platos adicionales.
+
+| Opción | Resultado esperado y observado |
+| --- | --- |
+| Huevo | Arroz con huevo y Tortilla de tomate |
+| Atún | Ensalada de arroz con atún |
+| Añadir huevo | La despensa pasa de dos a tres ingredientes. Aparecen dos platos completos. |
+| Deshacer | La despensa vuelve a arroz y tomate, con cero platos completos y cuatro alternativas a un ingrediente. |
+| Excluir huevo | El comparador deja de ofrecerlo. |
+
+En una pantalla de 360 píxeles de ancho repetí la comparación con arroz y huevo. Al añadir tomate apareció la tortilla. Deshacer devolvió el resultado original.
+
+## Casos de búsqueda
+
+- Con solo tahini, la app muestra Pan pita con hummus como una receta cercana. Aclara que faltan pan pita, garbanzos y limón. Esta sugerencia queda fuera del conteo de recetas completas.
+- Al escribir «BOLON» en el recetario aparece Bolón de verde con queso.
+- Repetí las diez pruebas de la tabla y las tres guardadas. Se mantuvieron los resultados de platos completos y de opciones a un ingrediente.
+
+La comparación de errores mide si la lista de platos completos coincide con lo previsto. No mide si a la persona le gusta la sugerencia ni si le conviene comprar algo.
