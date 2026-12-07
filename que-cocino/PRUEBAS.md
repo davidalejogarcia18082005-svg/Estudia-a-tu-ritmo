@@ -47,3 +47,16 @@ Anoté los resultados esperados antes de probar la aplicación en Chromium. Comp
 | tahini, apio | Ninguna | Sí |
 
 Las alternativas coincidieron en los diez casos. Los resultados se limitan a estas despensas y a los ingredientes del catálogo. La aplicación supone que hay agua, sal y aceite y desconoce las cantidades que tiene cada persona.
+
+## Pruebas de las funciones adicionales
+
+| Acción | Resultado observado |
+| --- | --- |
+| Probar arroz y tomate | Se recomienda conseguir huevo. Completa Arroz con huevo y Tortilla de tomate. |
+| Excluir huevo con esa misma despensa | Desaparecen los dos platos con huevo. Quedan dos alternativas, una con atún y otra con leche de coco. |
+| Excluir también atún | Queda Arroz al coco. Se recomienda leche de coco. |
+| Probar arroz y huevo | Empatan tomate y leche de coco. Cada uno completaría un plato distinto. |
+| Guardar Arroz con huevo y recargar | La receta se conserva en «Recetario y favoritas» al pulsar «Solo favoritas» en el mismo navegador. |
+| Filtrar las favoritas por Ensaladas | La receta queda fuera de la categoría. Al volver a todas las categorías se puede retirar de favoritas. |
+
+La sugerencia de compra cuenta cuántos platos adicionales completa cada ingrediente. Los platos con productos excluidos se omiten antes de contar. La regla considera el número de recetas, sin comparar precios ni cantidades. La persona decide qué conseguir.
