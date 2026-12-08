@@ -1,56 +1,81 @@
 <!doctype html>
-<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#18263a"><title>¿Qué cocino?</title>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#183453"><title>¿Qué cocino?</title>
 <style>
   :root {
-    --tinta: #192941;
-    --vino: #762844;
-    --claro: #f8edf1;
-    --verde: #205c42;
-    --linea: #dedfdf;
+    --tinta: #183453;
+    --vino: #8c254d;
+    --claro: #fcecf2;
+    --verde: #086047;
+    --menta: #dcf8e9;
+    --ambar: #924008;
+    --durazno: #fff0d7;
+    --azul: #1754ac;
+    --cielo: #eaf4ff;
+    --linea: #d9e3e9;
   }
   * {box-sizing: border-box}
   [hidden] {display:none !important}
-  body {margin:0; background:#f5f6f8; color:var(--tinta); font:1rem/1.45 system-ui,sans-serif}
+  body {margin:0; background:#f6f8f7; color:var(--tinta); font:1rem/1.45 system-ui,sans-serif}
   h1,h2,h3,p,ul {margin:0}
   ul {list-style:none; padding:0}
-  header {background:var(--tinta); color:#fff; border-bottom:5px solid var(--vino)}
+  header {background:var(--tinta); color:#fff; border-bottom:4px solid #61d8b0}
   main, header>div {max-width:72rem; padding:1.4rem; margin:auto}
   header>div {display:flex; align-items:center; justify-content:space-between; gap:1rem}
   h1, h2, legend, .coleccion>summary {font:500 1.8rem/1.15 Georgia,serif; letter-spacing:-.035em}
-  h1 {font-size:clamp(2.7rem,6vw,4rem); letter-spacing:-.055em}
+  h1 {display:flex; align-items:center; gap:.25em; font-size:clamp(2.15rem,5.5vw,3.55rem); letter-spacing:-.05em}
+  h1 svg {width:1.14em; height:1.14em; flex-shrink:0}
   header p {color:#dfe5f0; margin-top:.35rem}
-  header a {color:white; border:1px solid #93a0b4; border-radius:2rem; text-decoration:none; padding:.6rem 1rem; font-weight:600}
-  header a:hover {background:#31435d}
+  header a {color:#173757; background:#ffdb88; border:1px solid #ffdb88; border-radius:2rem; text-decoration:none; padding:.6rem 1rem; font-weight:600}
+  header a:hover {background:#ffebbb}
   main>div {display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.16fr); align-items:start; gap:1.3rem}
-  form,section,.coleccion {background:white; padding:1.35rem; border:1px solid var(--linea); border-radius:1rem}
+  form,section,.coleccion {background:white; padding:1.35rem; border:1px solid var(--linea); border-radius:1rem; box-shadow:0 4px 16px #193b5410}
+  .paso {display:inline-grid; place-items:center; vertical-align:middle; margin-right:.52rem; width:1.85rem; height:1.85rem; border-radius:50%; background:var(--azul); color:white; font:700 1rem/1 system-ui,sans-serif}
   fieldset {border:0; padding:0; margin:0; min-width:0}
   legend {padding:0; margin-bottom:.35rem}
   .busqueda {display:block; font-weight:600; margin:.8rem 0 .3rem; font-size:.96rem}
   input[type=search], select {width:100%; background:#fff; color:var(--tinta); padding:.62rem .7rem; border:1px solid #aeb7c3; border-radius:.5rem; font:inherit}
   button {font:600 .95rem/1.35 system-ui,sans-serif; background:var(--claro); color:var(--vino); padding:.48rem .78rem; border:0; border-radius:.5rem; cursor:pointer}
   button:hover {background:#f0d8e2}
-  button[aria-pressed=true],form>button,#aplicar {color:white; background:var(--vino)}
+  button[aria-pressed=true] {color:white; background:var(--vino)}
+  form>button,#aplicar {color:white; background:var(--azul)}
   form>button {padding:.88rem; font-size:1rem; margin-top:1rem; width:100%}
-  form>button:hover,#aplicar:hover {background:#571c33}
-  :focus-visible {outline:3px solid #347cb3; outline-offset:2px}
+  form>button:hover,#aplicar:hover {background:#103e82}
+  :focus-visible {outline:3px solid #2262ad; outline-offset:2px}
   .opciones {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin-top:.65rem; max-height:13rem; padding:.2rem .3rem .2rem .15rem; overflow:auto; scrollbar-gutter:stable}
   .opciones label {display:flex; align-items:center; gap:.5rem; padding:.52rem .6rem; border:1px solid #d4d9df; border-radius:.48rem; cursor:pointer; overflow-wrap:anywhere}
-  .opciones label:has(:checked) {background:#f8eaf0; border-color:var(--vino); color:var(--vino); font-weight:600}
-  input[type=checkbox] {margin:0; width:1.12rem; height:1.12rem; flex-shrink:0; accent-color:var(--vino)}
+  .opciones label:hover {background:#f0f9f6; border-color:#45997e}
+  .opciones label:has(:checked) {background:var(--menta); border-color:#19916c; color:var(--verde); font-weight:650}
+  input[type=checkbox] {margin:0; width:1.12rem; height:1.12rem; flex-shrink:0; accent-color:#087659}
   #seleccion,#vetados,.ejemplos,.acciones {display:flex; gap:.45rem; flex-wrap:wrap; align-items:center}
   #seleccion,#vetados:not(:empty),#sin-ingredientes {font-size:.94rem; color:#49576b; margin-top:.7rem}
-  #seleccion button {background:#e3f2e8; color:var(--verde)}
+  #seleccion button {background:var(--menta); color:var(--verde)}
+  #seleccion button:hover {background:#c0efd9}
   #seleccion button,#vetados button {border-radius:1rem; padding:.3rem .65rem}
   #vaciar {margin-top:.55rem; background:transparent; text-decoration:underline; padding:.3rem 0}
   #vaciar:disabled {display:none}
-  aside {margin:.8rem 0; padding:.75rem .9rem; background:#edf3fa; border-radius:.55rem; font-size:.96rem}
+  aside {margin:.8rem 0; padding:.75rem .9rem; background:var(--cielo); color:#174471; border-left:4px solid #579bef; border-radius:.55rem; font-size:.96rem}
   #estado {margin:.8rem 0; color:#435472; font-size:.96rem}
-  #estado.error,.falta,#aviso-guardado {color:#8b2444; font-weight:600}
+  #estado.error,#aviso-guardado {color:#96214b; font-weight:650}
+  #estado.error {background:var(--claro); border-left:4px solid #c3345d; padding:.65rem .8rem; border-radius:.45rem}
+  #estado:has(span) {display:flex; flex-wrap:wrap; gap:.5rem}
+  #estado span {padding:.31rem .7rem; font-size:.9rem; border-radius:.55rem; font-weight:650}
+  .completas {background:var(--menta); color:var(--verde)}
+  .parciales {background:var(--durazno); color:var(--ambar)}
+  .falta {color:var(--ambar); font-weight:650}
+  .resultado-razon {color:var(--verde)}
+  .resultado-razon::before,.falta::before {display:inline-block; width:1.15rem; font-weight:750}
+  .resultado-razon::before {content:'✓'}
+  .falta::before {content:'+'}
   #resultados h3,.ejemplos h3 {font-size:1.04rem}
   .ejemplos {margin-top:1.2rem}
   .ejemplos h3 {width:100%; margin-bottom:.25rem}
-  #resultados h3,#lista .resultado-razon {color:var(--verde)}
-  #alternativas h3 {color:var(--vino)}
+  .ejemplos button {background:var(--cielo); color:var(--azul); border:1px solid #b4d4fa}
+  .ejemplos button:hover {background:#d2e8ff}
+  #resultados>h3 {color:var(--verde)}
+  #resultados>h3:has(+ #lista:empty) {color:var(--tinta)}
+  #alternativas h3,#cercanas h3 {color:var(--ambar)}
+  #lista summary::marker {color:var(--verde)}
+  #casi summary::marker,#otras summary::marker {color:var(--ambar)}
   #resultados li {padding:.65rem 0; display:flow-root}
   #resultados li+li {border-top:1px solid var(--linea)}
   #resultados li:last-child {padding-bottom:0}
@@ -60,12 +85,12 @@
   li p {margin:.3rem 0 0 1rem}
   .guardar {float:right; margin:0 0 .3rem .45rem; font-size:.9rem}
   #ninguna {margin-top:.4rem}
-  #compra {background:#fff5df; border-left:4px solid #d5a049; margin:1rem 0; padding:.8rem 1rem; border-radius:.35rem; color:#533e1b}
+  #compra {background:#f1edff; border-left:4px solid #8a69d7; margin:1rem 0; padding:.8rem 1rem; border-radius:.55rem; color:#412975}
   #compra strong {display:block}
-  #compra summary {font-weight:650; margin-top:.55rem; color:#66233d}
+  #compra summary {font-weight:650; margin-top:.55rem; color:#5323a4}
   #compra select {margin-bottom:.45rem}
   #comparacion {margin-bottom:.75rem}
-  #cambio {background:#e7f5eb; color:var(--verde); padding:.65rem; margin:.8rem 0; border-radius:.5rem}
+  #cambio {background:var(--menta); color:var(--verde); padding:.65rem; margin:.8rem 0; border-radius:.5rem}
   #deshacer {background:transparent; text-decoration:underline}
   #cercanas {margin-top:1rem}
   #coleccion {margin:1.1rem 0 2rem}
@@ -82,10 +107,19 @@
     header a {padding:.3rem .8rem; font-size:.94rem}
     form,section,.coleccion {padding:1rem}
     .opciones {max-height:10rem}
+    h2,legend {font-size:clamp(1.24rem,6vw,1.75rem)}
+    .paso {width:1.55rem; height:1.55rem; font-size:.9rem; margin-right:.35rem}
+    #estado span {font-size:.83rem; padding:.3rem .48rem}
     #titulo {scroll-margin-top:1rem}
   }
-</style></head><body><header><div><div><h1>¿Qué cocino?</h1><p>Elige lo que tienes en casa y encuentra tu plato entre 96 recetas.</p></div><a href="#coleccion" id="ir-recetario">Recetario y favoritas</a></div></header>
-<main><div><form id="despensa"><fieldset><legend>Mis ingredientes</legend>
+</style></head><body><header><div><div><h1><svg viewBox="0 0 64 64" aria-hidden="true" fill="none">
+  <path d="M19 21c6-6-5-9 1-15m12 13c6-6-5-9 1-15m12 17c6-6-5-9 1-15" stroke="#fff" stroke-width="3.3" stroke-linecap="round"/>
+  <path d="M5 34c3-12 18-14 26-3 8-12 22-9 28 3" fill="#74e6b2"/>
+  <circle cx="32" cy="34" r="10" fill="#ffce69"/>
+  <path d="M5 33h54c-1 13-12 23-27 23S6 46 5 33Z" fill="#fff"/>
+  <path d="M5 34h54M22 57h20" stroke="#67dfb5" stroke-width="5" stroke-linecap="round"/>
+</svg>¿Qué cocino?</h1><p>Elige lo que tienes en casa y encuentra tu plato entre 96 recetas.</p></div><a href="#coleccion" id="ir-recetario">Recetario y favoritas</a></div></header>
+<main><div><form id="despensa"><fieldset><legend><span class="paso" aria-hidden="true">1</span>Mis ingredientes</legend>
 <label class="busqueda" for="buscar">Buscar ingrediente</label><input id="buscar" type="search" placeholder="Ej. arroz, tomate, choclo" autocomplete="off">
 <div class="opciones"><label><input type="checkbox" name="ingrediente" value="arroz">Arroz</label>
 <label><input type="checkbox" name="ingrediente" value="huevo">Huevo</label>
@@ -195,7 +229,7 @@
 <div id="vetados" aria-label="Ingredientes excluidos"></div>
 <button class="limpiar" id="vaciar" type="button" disabled>Vaciar despensa</button></fieldset><button>Ver qué puedo cocinar</button></form>
 <section aria-labelledby="titulo">
-  <h2 id="titulo">¿Qué puedes preparar?</h2>
+  <h2 id="titulo"><span class="paso" aria-hidden="true">2</span>¿Qué puedes preparar?</h2>
   <aside><strong>Tú decides qué cocinar.</strong> Suponemos que tienes agua, sal y aceite. Desconocemos las cantidades. Revisa las porciones y ajusta tu selección si hace falta.</aside>
   <p id="estado" role="status">Marca tus ingredientes y pulsa el botón para buscar recetas.</p>
   <div id="ejemplos" class="ejemplos">
@@ -612,7 +646,13 @@ formulario.addEventListener('submit', e => {
     return;
   }
   const {completas, parciales, cercanas} = clasificarRecetas(disponibles);
-  estado.textContent = 'Recetas completas: ' + completas.length + ' · A un ingrediente: ' + parciales.length;
+  const listas = document.createElement('span');
+  listas.className = 'completas';
+  listas.textContent = 'Recetas completas: ' + completas.length;
+  const casiListas = document.createElement('span');
+  casiListas.className = 'parciales';
+  casiListas.textContent = 'A un ingrediente: ' + parciales.length;
+  estado.replaceChildren(listas, ' ', casiListas);
   porId('ninguna').hidden = completas.length > 0;
   porId('alternativas').hidden = parciales.length === 0;
   porId('cercanas').hidden = cercanas.length === 0;
